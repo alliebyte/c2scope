@@ -61,7 +61,8 @@ class TestRealizePpcTargeting(unittest.TestCase):
         td = tempfile.mkdtemp(prefix="rzppc_t_")
         asm_path = os.path.join(td, "base.asm")
         if asm_text:
-            open(asm_path, "w").write(asm_text)
+            with open(asm_path, "w") as stream:
+                stream.write(asm_text)
         base = types.SimpleNamespace(
             name=func,
             regs=int_regs,
@@ -115,6 +116,18 @@ class TestRealizePpcTargeting(unittest.TestCase):
         out = buf.getvalue()
         self.assertIn("h=fp11", out)
         self.assertIn("--class 1", out)
+
+    def test_want_regs_normalizes_vector_and_exits_cleanly(self):
+        src = "float F(float x) { return x; }\n"
+        c = self._make_ppc_ctx(src, [], {}, [], wantregs={"h": "v11", "e": "vr11"})
+        a = types.SimpleNamespace(want_regs="h=v11,e=vr11", no_partial=True)
+        buf = io.StringIO()
+        with redirect_stdout(buf), self.assertRaises(SystemExit) as cm:
+            realize_ppc.ppc_answers(c, a)
+        self.assertIn("no integer register to realise", str(cm.exception))
+        out = buf.getvalue()
+        self.assertIn("h=vr11", out)
+        self.assertIn("--class 5", out)
 
     def test_line_scoping_picks_only_variable_on_differing_line(self):
         src = "\n".join([

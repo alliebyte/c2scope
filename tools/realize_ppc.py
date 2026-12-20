@@ -22,8 +22,9 @@ compiled and what it is compared with:
   - `--from-rasim auto` needs no listing of the original: the wanted registers are read off the word compare (each
     differing word whose instruction is the game's up to registers votes ours -> the game's register; a variable that
     has that register gets it as its want; --want-regs overrides), then `rasim need SNAP reg:V=R ..` on the base
-    compile's snapshot answers, and realize.py's pipeline realises the answers. Wanted float registers (fp..) are
-    printed with the `rasim need --class 1` command and not realised (the catalogue maps the integer pass's blocks).
+    compile's snapshot answers, and realize.py's pipeline realises the answers. Wanted float registers (fp..) and
+    vector registers (vr..) are printed with the `rasim need --class 1` / `--class 5` command and not realised (the
+    catalogue maps the integer pass's blocks).
 
 Variants are kept in work/realize/<tu>-<dirhash>@<build>/ (or --keep DIR), each with its object, listing and trace.
 """
@@ -152,7 +153,7 @@ _PPC_COMM_CMP_OPS = frozenset(("cmpw", "cmplw", "fcmpu", "fcmpo"))
 
 
 def _fpname(r):
-    return re.sub(r"^f(\d+)$", r"fp\1", r)
+    return re.sub(r"^v(\d+)$", r"vr\1", r) if r.startswith("v") else re.sub(r"^f(\d+)$", r"fp\1", r)
 
 
 def _is_temp_name(v):
@@ -193,7 +194,8 @@ def _asm_offset_lines(c):
     if not asm_path or not os.path.exists(asm_path):
         return {}
     try:
-        txt = open(asm_path, errors="replace").read()
+        with open(asm_path, errors="replace") as stream:
+            txt = stream.read()
     except OSError:
         return {}
     func = getattr(c, "func", "") or getattr(c.base, "name", "")
@@ -327,7 +329,8 @@ def ppc_answers(c, a):
     """The answers file for the pipeline: `rasim need SNAP reg:V=R ..` for the wanted integer registers."""
     import json
     snap = os.path.join(c.out, "base.json")
-    json.dump(c.base.snap, open(snap, "w"))
+    with open(snap, "w") as stream:
+        json.dump(c.base.snap, stream)
     if c.wantregs:
         # --want-regs explicitly overrides register inference from --image.
         wants = {v: _fpname(r) for v, r in c.wantregs.items()}
@@ -354,11 +357,11 @@ def ppc_answers(c, a):
         if info and info["int_notes"]:
             sys.exit("realize_ppc: no unambiguous integer register to realise (pass --want-regs V=rN)")
         sys.exit("realize_ppc: --from-rasim auto needs --want-regs or --image (no register differs from the game's)")
-    ints = {v: r for v, r in wants.items() if not r.startswith("fp")}
+    ints = {v: r for v, r in wants.items() if not r.startswith(("fp", "vr"))}
     for v, r in wants.items():
-        if r.startswith("fp"):
-            print("# float register wanted: %s=%s; ask `rasim need %s --class 1 reg:%s=%s` (not realised here)"
-                  % (v, r, snap, v, r))
+        if r.startswith(("fp", "vr")):
+            print("# %s register wanted: %s=%s; ask `rasim need %s --class %d reg:%s=%s` (not realised here)"
+                  % ("float" if r.startswith("fp") else "vector", v, r, snap, 1 if r.startswith("fp") else 5, v, r))
     c.wantregs = dict(ints)
     print("# wanted: %s%s" % (" ".join("%s=%s" % kv for kv in ints.items()) or "-",
                               " (read off the word compare)" if not a.want_regs else " (--want-regs override)"))
@@ -370,7 +373,8 @@ def ppc_answers(c, a):
     if "nothing found" in text and not a.no_partial:
         text += realize.partial_answers(c, snap, text)
     p = os.path.join(c.out, "answers.txt")
-    open(p, "w").write(text)
+    with open(p, "w") as stream:
+        stream.write(text)
     return p
 
 

@@ -331,12 +331,12 @@ print(json.dumps({"pseudo": hex(A.PSEUDO), "count": len(A.NAMES), "spots": spots
 """
 
 _PROBE_EXPECT = {
-    "6251": {"pseudo": "0x293", "count": 203,
+    "6251": {"pseudo": "0x293", "count": 251,
              "spots": {"0x1": "add", "0xda": "lwz", "0xe9": "mftb", "0x131": "rlwimi", "0x241": "vspltisw",
                        "0x281": "lea", "0x282": "loffs", "0x283": "blr", "0x285": "lau", "0x286": "lal",
                        "0x287": "bdnz", "0x28a": "lcarry", "0x28e": "lwsync", "0x290": "DCD", "0x291": "vmr"}},
-    "xbox360": {"pseudo": "0x295", "count": 193,
-                "spots": {"0x1": "add", "0xd6": "lwz", "0xe9": "mftb", "0x131": "rlwimi", "0x241": "vspltisw",
+    "xbox360": {"pseudo": "0x295", "count": 245,
+                "spots": {"0x1": "add", "0xd6": "lwz", "0xda": "lvsl", "0xe9": "mftb", "0x131": "rlwimi", "0x241": "vspltisw",
                           "0x281": "lea", "0x282": "lea", "0x283": "loffs", "0x284": "blr", "0x286": "lau",
                           "0x287": "lal", "0x28c": "lcarry", "0x290": "lwsync", "0x293": "vmr"}},
     "14.00": {"pseudo": "0x293", "count": 0, "spots": {}},

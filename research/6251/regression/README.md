@@ -170,7 +170,7 @@ rules, reasons, abstentions, negative controls and accounting behind them.
 
 For in-process cases both modules are configured with the same 6251 opcode
 table read from the public file
-`tools/c2builds/14.00.6251-xbox360.json`: boundary `0x293`, 203 names, with
+`tools/c2builds/14.00.6251-xbox360.json`: boundary `0x293`, 251 names, with
 c2scope's pseudo-op renames (`0x281 lea`, `0x282 loffs`, `0x285 lau`,
 `0x286 lal`, `0x28a lcarry`). `research/aligner.py` normally reads the
 git-ignored `alignment/opnames.json`; the harness injects the table into
@@ -181,8 +181,8 @@ probes verify that real path without a toolchain:
 
 | `C2_BUILD` | boundary | names | notes |
 |---|---:|---:|---|
-| `6251` | `0x293` | 203 | `0xda lwz`, `0x282 loffs`, `0x285 lau`, `0x286 lal`, `0x28a lcarry` |
-| `xbox360` (15.00.8153) | `0x295` | 193 | `0xd6 lwz`, `0x282 lea`, `0x283 loffs`, `0x284 blr`, `0x286 lau`, `0x287 lal`, `0x28c lcarry` |
+| `6251` | `0x293` | 251 | `0xda lwz`, `0x282 loffs`, `0x285 lau`, `0x286 lal`, `0x28a lcarry` |
+| `xbox360` (15.00.8153) | `0x295` | 245 | `0xd6 lwz`, `0x282 lea`, `0x283 loffs`, `0x284 blr`, `0x286 lau`, `0x287 lal`, `0x28c lcarry` |
 | `14.00` (non-Xbox default) | `0x293` | 0 | no names: numeric nodes are `unknown kind` and abstain |
 
 ## Report format (`report.json` / `--json`)
