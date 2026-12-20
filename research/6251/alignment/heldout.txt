@@ -1,0 +1,56 @@
+heldout: 40 functions, 9970 words
+
+GROUND TRUTH
+  emitted tuple stream against the object file
+      9970  tuples
+      9970  words
+       888  branches
+       888  branches ok
+       508  calls
+       508  calls ok
+  checks
+       991  region is consecutive words in issue order
+       991  regions
+  node kind from the opcode, against the stream
+      9135  code, emitted: yes
+       201  codeless, emitted: no
+
+PLACEMENT
+  regions
+       847  correct, unique
+       132  correct, order
+        12  abstain: fits nowhere
+  regions, traces without symbols
+       818  correct, unique
+       161  correct, order
+        12  abstain: fits nowhere
+
+CONTROLS
+  synthetic originals and damaged traces
+      3756  neighbours exchanged: correct
+      1415  neighbours exchanged: abstain: a moved word has another target
+      1393  neighbours exchanged: abstain: the original order would break a data dependence
+      1015  neighbours exchanged: abstain: repeated word
+       991  code doubled: abstain
+       991  trace order damaged, in its function: abstain
+       991  trace order damaged, the other regions: right or abstain
+       990  trace order damaged, region alone: abstain
+       989  exchanged across the region end: abstain
+       984  one register changed: abstain
+       979  original = ours: same
+       343  neighbours exchanged: abstain: a moved relocated word cannot be checked
+       242  one moved further: abstain: the original order would break a data dependence
+       232  one moved further: correct
+       228  one moved further: abstain: a moved word has another target
+       216  neighbours exchanged: abstain: not placed: fits nowhere
+        92  one moved further: abstain: repeated word
+        48  one moved further: abstain: a moved relocated word cannot be checked
+        12  original = ours: abstain
+        11  one moved further: abstain: not placed: fits nowhere
+         1  neighbours exchanged: abstain: not a permutation inside the region
+         1  trace order damaged, region alone: WRONG placed
+  another function's code
+       991  all regions of the function: abstain
+       985  one region at a time: abstain
+         6  one region at a time: FALSE placed
+    sizes of the regions falsely placed alone: {2: 1, 3: 5}

@@ -2,7 +2,8 @@
 
 Three LSC4 studies on MSVC **14.00.6251** (XDK 6274), conducted with Claude Opus 5.5 and reviewed with Codex.
 The experiments used [c2scope 04ef8b4](https://github.com/NoahBPeterson/c2scope/tree/04ef8b4bcbb821753c21ec545b2f9759fc4bc1f9).
-This fork publishes the findings and aggregate data. The experimental tools, private traces, source corpus and toolchain remain local.
+The [research kit](../../../research/6251/README.md) includes the analysis code, tests, synthetic fixtures and
+measurements. The original project corpus, raw traces, toolchain and compiler tables remain local.
 
 | Question | Main observation | Scope |
 |---|---|---|

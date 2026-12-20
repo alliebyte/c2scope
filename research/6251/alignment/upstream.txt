@@ -1,0 +1,24 @@
+UPSTREAM schedwant on the same regions
+  what it recognises
+     12593  registers in those instructions
+      7318  coded nodes
+      4832  coded nodes whose mnemonic is the instruction's
+      4768  coded nodes with the key of their own instruction
+      3822  registers in the keys
+         0  instructions schedwant reads from our listings
+  as is (want_from_orig)
+       634  not located
+        63  same order, window right, pairs right
+        18  other order, window WRONG, pairs WRONG
+         8  same order, window WRONG, pairs right
+         3  other order, window right, pairs WRONG
+         2  other order, window right, pairs right
+         1  same order, window WRONG, original not a plain permutation
+         1  same order, window WRONG, pairs WRONG
+         1  same order, window right, original not a plain permutation
+  with a PowerPC listing and EncEmitFunc offsets (want_from_listing)
+       682  same order: right
+        33  reordered: right
+        12  original not a plain permutation, a reorder claimed
+         3  original not a plain permutation, the same order claimed
+         1  same order: WRONG

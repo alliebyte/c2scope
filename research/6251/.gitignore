@@ -1,0 +1,8 @@
+markers/_tmp/
+markers/results/CATALOG.md
+alignment/opnames.json
+*.log
+*.gz
+*.dll
+*.exe
+*.bin

@@ -3,6 +3,7 @@
 **Research in this fork** · [Xbox 360 PowerPC findings for compiler 14.00.6251](docs/c2/research-6251/README.md)
 collects three studies on scheduling alignment, register choice and compiler markers, including a
 [75-construct probe catalog](docs/c2/research-6251/markers.md).
+The [research kit](research/6251/README.md) includes Python tools, synthetic inputs, measurements and tests.
 
 Tools that look inside Microsoft's C++ back end (`c2.dll`) while it compiles your source, so that matching a
 decompiled function becomes prediction instead of guessing. Seven compilers are supported, each as one exact build

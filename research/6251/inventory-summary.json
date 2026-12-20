@@ -1,0 +1,17 @@
+{
+  "total": 722,
+  "categories": {
+    "same opcode counts": 190,
+    "order": 40,
+    "operand swap": 7,
+    "mixed": 150,
+    "length": 59,
+    "other operands": 71,
+    "order + registers": 110,
+    "register": 79,
+    "target/value": 12,
+    "unscored": 2,
+    "unknown": 2
+  },
+  "inferred_metadata": 103
+}

@@ -1,0 +1,81 @@
+traces: 40 functions, 8080 words
+
+GROUND TRUTH
+  emitted tuple stream against the object file
+      8080  tuples
+      8080  words
+       639  branches
+       639  branches ok
+       479  calls
+       479  calls ok
+  checks
+       731  region is consecutive words in issue order
+       731  regions
+       267  stored regions
+       267  stored regions with the fresh issue order
+        40  differing words = the stored log's
+        40  functions
+  node kind from the opcode, against the stream
+      7318  code, emitted: yes
+       191  codeless, emitted: no
+
+PLACEMENT
+  regions
+       696  correct, unique
+        35  correct, order
+
+ORDER, against the stored verifier logs
+  regions
+       683  same order: correct
+        33  reordered: correct
+        15  original not a plain permutation here: abstain
+  functions whose differing words the accepted claims explain
+        29  all
+        11  none
+
+WEAKER EVIDENCE: same traces without symbols
+  placement
+       675  correct, unique
+        56  correct, order
+  order
+       683  same order: correct
+        33  reordered: correct
+        15  original not a plain permutation here: abstain
+
+WEAKER EVIDENCE: stored schedule.txt
+  placement
+       209  correct, unique
+        56  abstain: a node of unknown kind
+         2  correct, order
+  order
+       185  same order: correct
+        40  same order: abstain (not placed: a node of unknown kind)
+        15  original not a plain permutation here: abstain
+        14  reordered: correct
+        13  reordered: abstain (not placed: a node of unknown kind)
+
+CONTROLS
+  synthetic originals and damaged traces
+      3086  neighbours exchanged: correct
+      1345  neighbours exchanged: abstain: repeated word
+       903  neighbours exchanged: abstain: a moved word has another target
+       861  neighbours exchanged: abstain: the original order would break a data dependence
+       731  code doubled: abstain
+       731  original = ours: same
+       731  trace order damaged, in its function: abstain
+       731  trace order damaged, the other regions: right or abstain
+       730  exchanged across the region end: abstain
+       729  trace order damaged, region alone: abstain
+       726  one register changed: abstain
+       390  neighbours exchanged: abstain: a moved relocated word cannot be checked
+       190  one moved further: abstain: the original order would break a data dependence
+       181  one moved further: correct
+       136  one moved further: abstain: a moved word has another target
+        89  one moved further: abstain: repeated word
+        37  one moved further: abstain: a moved relocated word cannot be checked
+         2  trace order damaged, region alone: WRONG placed
+  another function's code
+       731  all regions of the function: abstain
+       729  one region at a time: abstain
+         2  one region at a time: FALSE placed
+    sizes of the regions falsely placed alone: {3: 1, 4: 1}
